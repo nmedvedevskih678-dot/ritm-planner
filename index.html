@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#46523E">
+  <meta name="description" content="Ритм — повседневный планер задач с календарём, повторениями и синхронизацией.">
+  <title>Ритм — повседневный планер</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Главное меню">
+      <div class="brand">
+        <div class="mark">Р</div>
+        <div class="brand-text">
+          <span class="brand-title">Ритм</span>
+          <span class="brand-sub">повседневный планер</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button data-nav="today"><span class="num">01</span>Сегодня</button>
+        <button data-nav="tasks"><span class="num">02</span>Все задачи</button>
+        <button data-nav="calendar"><span class="num">03</span>Календарь</button>
+        <button data-nav="projects"><span class="num">04</span>Проекты</button>
+        <button data-nav="reminders"><span class="num">05</span>Напоминания</button>
+        <button data-nav="settings"><span class="num">06</span>Настройки</button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="mini-label">Сегодня выполнено</div>
+        <div class="mini-progress"><span id="sideProgress">0%</span></div>
+        <div class="progress olive"><i id="sideProgressBar" style="--p:0"></i></div>
+        <div class="mini-date" id="sideDate">—</div>
+        <button class="btn ghost small full no-print" data-action="export">Скачать копию</button>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" data-action="close-menu"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" data-action="open-menu" aria-label="Открыть меню">☰</button>
+        <h2 id="topbarTitle">Сегодня</h2>
+        <div class="topbar-right">
+          <span class="save-dot" id="saveDot"></span>
+          <span id="saveText">Сохранено</span>
+          <span class="badge-soft warn offline-badge" id="offlineBadge" hidden>Офлайн</span>
+          <span class="sync-text" id="syncText" hidden></span>
+          <span class="divider"></span>
+          <span id="todayLabel"></span>
+          <button class="btn primary small no-print" data-action="add-task">+ Задача</button>
+        </div>
+      </header>
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <nav class="mobile-tabbar no-print" aria-label="Быстрая навигация">
+    <button data-nav="today"><span>◉</span>Сегодня</button>
+    <button data-nav="tasks"><span>☷</span>Задачи</button>
+    <button data-nav="calendar"><span>▦</span>Календарь</button>
+    <button data-nav="settings"><span>⚙</span>Настройки</button>
+  </nav>
+
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <noscript>Для работы планера включите JavaScript.</noscript>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
