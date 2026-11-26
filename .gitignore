@@ -4,5 +4,7 @@ PWA/
 *.log
 .DS_Store
 Токен гитхаб.txt
+Token.txt
+token-bridge.js
 .env
 .env.*
