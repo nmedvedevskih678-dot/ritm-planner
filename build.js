@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 const appDir = __dirname;
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(appDir, "PWA");
-const files = ["app.js", "data.js", "config.js", "styles.css", "manifest.webmanifest"];
+const files = ["app.js", "data.js", "config.js", "styles.css", "noir.css", "manifest.webmanifest"];
 
 function read(dir, name) {
   return fs.readFileSync(path.join(dir, name), "utf8");
@@ -24,12 +24,20 @@ for (const name of fs.readdirSync(path.join(appDir, "icons"))) {
   if (!name.endsWith(".png")) continue;
   fs.copyFileSync(path.join(appDir, "icons", name), path.join(outDir, "icons", name));
 }
+fs.mkdirSync(path.join(outDir, "fonts"), { recursive: true });
+for (const name of fs.readdirSync(path.join(appDir, "fonts"))) {
+  if (!name.endsWith(".woff2")) continue;
+  fs.copyFileSync(path.join(appDir, "fonts", name), path.join(outDir, "fonts", name));
+}
 
 const hash = crypto.createHash("sha1");
 files.forEach(name => hash.update(read(appDir, name)));
 hash.update(read(appDir, "sw.js"));
 for (const name of fs.readdirSync(path.join(appDir, "icons")).sort()) {
   if (name.endsWith(".png")) hash.update(fs.readFileSync(path.join(appDir, "icons", name)));
+}
+for (const name of fs.readdirSync(path.join(appDir, "fonts")).sort()) {
+  if (name.endsWith(".woff2")) hash.update(fs.readFileSync(path.join(appDir, "fonts", name)));
 }
 const version = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + hash.digest("hex").slice(0, 8);
 fs.writeFileSync(path.join(outDir, "sw.js"), read(appDir, "sw.js").replace("__VERSION__", version), "utf8");
@@ -87,6 +95,9 @@ fs.writeFileSync(path.join(outDir, "_headers"), [
   "",
   "/*.js",
   "  Cache-Control: no-cache",
+  "",
+  "/fonts/*",
+  "  Cache-Control: public, max-age=31536000, immutable",
   ""
 ].join("\n"), "utf8");
 

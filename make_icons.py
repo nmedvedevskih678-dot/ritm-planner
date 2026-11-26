@@ -16,14 +16,14 @@ def px(value):
 
 def draw_base(maskable=False):
     scale = 0.82 if maskable else 1.0
-    image = Image.new("RGB", (S, S), (70, 82, 62))
+    image = Image.new("RGB", (S, S), (10, 11, 14))
     draw = ImageDraw.Draw(image)
     center = S // 2
     radius = px(302 * scale)
     width = px(20 * scale)
     draw.ellipse(
         [center - radius, center - radius, center + radius, center + radius],
-        outline=(176, 138, 82),
+        outline=(154, 161, 173),
         width=width,
     )
     points = [
@@ -31,10 +31,10 @@ def draw_base(maskable=False):
         (center - px(45 * scale), center + px(103 * scale)),
         (center + px(168 * scale), center - px(122 * scale)),
     ]
-    draw.line(points, fill=(248, 245, 239), width=px(34 * scale), joint="curve")
+    draw.line(points, fill=(232, 235, 240), width=px(34 * scale), joint="curve")
     for x, y in points:
         r = px(17 * scale)
-        draw.ellipse([x - r, y - r, x + r, y + r], fill=(248, 245, 239))
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=(232, 235, 240))
     return image
 
 

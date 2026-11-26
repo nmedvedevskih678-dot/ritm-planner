@@ -206,14 +206,14 @@
     if (progress) progress.textContent = stats.percent + "%";
     if (bar) bar.style.setProperty("--p", stats.percent);
     const mark = $(".brand .mark");
-    if (mark) mark.textContent = String(CFG.brand || "Ритм").charAt(0);
+    if (mark) mark.textContent = "R";
     const offline = $("#offlineBadge");
     if (offline) offline.hidden = navigator.onLine !== false;
   }
 
   function pageHead(title, sub, actions) {
     return `<div class="section-head">
-      <div>${eyebrow("Ритм · личный порядок")}<h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>
+      <div>${eyebrow("RITM NOIR · личный порядок")}<h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>
       <div class="toolbar" style="margin:0">${actions || ""}</div>
     </div>`;
   }
@@ -321,7 +321,7 @@
       <section class="hero">
         <div class="hero-row">
           <div>
-            ${eyebrow(C.formatLong(today))}
+            ${eyebrow("RITM NOIR · " + C.formatLong(today))}
             <h1>${greeting()}</h1>
             <div class="gold-rule"></div>
             <p class="sub">${stats.total ? `Сегодня ${stats.todayDone} из ${stats.total} задач выполнено.` : "День пока без задач. Добавьте первое дело."}</p>
@@ -643,7 +643,7 @@
       <div style="margin-top:16px">${syncCardHTML()}</div>
       ${installBlockHTML()}
       <section class="card">
-        <div class="card-head"><div>${eyebrow("О приложении")}<h3>Ритм</h3></div><span class="badge-soft">версия 1.0</span></div>
+        <div class="card-head"><div>${eyebrow("О приложении")}<h3>Ритм</h3></div><span class="badge-soft">Noir · 1.1</span></div>
         <p class="note">Повседневный планер с офлайн-работой, календарём, повторениями и синхронизацией до двух устройств. Данные хранятся на устройстве и в отдельном пространстве Supabase.</p>
         ${CFG.supportTelegram ? `<p class="note">Поддержка: <a href="https://t.me/${esc(CFG.supportTelegram)}" target="_blank" rel="noopener">@${esc(CFG.supportTelegram)}</a></p>` : ""}
       </section>
