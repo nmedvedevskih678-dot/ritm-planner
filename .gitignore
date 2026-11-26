@@ -3,3 +3,6 @@ node_modules/
 PWA/
 *.log
 .DS_Store
+Токен гитхаб.txt
+.env
+.env.*
