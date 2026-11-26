@@ -55,14 +55,16 @@ node test_sync.js
 
 ## Автоматическая публикация через GitHub Pages
 
-После подключения репозитория к GitHub workflow `.github/workflows/deploy.yml`:
+Репозиторий: `https://github.com/nmedvedevskih678-dot/ritm-planner`
+
+Workflow `.github/workflows/deploy.yml` уже подключён и работает:
 
 1. запускает тесты;
 2. собирает PWA;
 3. публикует её на GitHub Pages;
 4. обновляет сайт при каждом push в ветку `main`.
 
-В настройках репозитория нужно выбрать **Pages → GitHub Actions**.
+Текущий адрес: `https://nmedvedevskih678-dot.github.io/ritm-planner/`.
 
 ## Свой домен
 
@@ -74,7 +76,13 @@ node test_sync.js
 Value: <ваш-логин>.github.io
 ```
 
-Точный target GitHub показывает в **Settings → Pages** после первой публикации. Для project-репозитория обычно используется `<ваш-логин>.github.io` без пути. Файл `PWA/CNAME` уже содержит `ritm.dvoe.dpdns.org`.
+Для этого репозитория target:
+
+```text
+nmedvedevskih678-dot.github.io
+```
+
+Файл `PWA/CNAME` уже содержит `ritm.dvoe.dpdns.org`.
 
 ## Резервный Cloudflare-деплой
 
